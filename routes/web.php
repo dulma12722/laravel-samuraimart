@@ -7,6 +7,7 @@ use App\Http\Controllers\FavoriteController; // 2025-10-26-お気に入り機能
 use App\Http\Controllers\UserController; // 2025-10-26-ユーザー情報を編集できるようにしよう
 use App\Http\Controllers\CartController; // 2025-10-28-ショッピングカート機能を追加しようNo2
 use App\Http\Controllers\WebController; // 2025-10-28-トップページを修正しよう
+use App\Http\Controllers\CheckoutController; // 2025-11-06-決済機能を追加しよう
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -40,12 +41,22 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::put('users/mypage/password', 'update_password')->name('mypage.update_password');
         Route::get('users/mypage/favorite', 'favorite')->name('mypage.favorite');
         Route::delete('users/mypage/delete', 'destroy')->name('mypage.destroy');
+        Route::get('users/mypage/cart_history', 'cart_history_index')->name('mypage.cart_history');
+        Route::get('users/mypage/cart_history/{num}', 'cart_history_show')->name('mypage.cart_history_show');
     });
 
+    // 注文履歴
     Route::controller(CartController::class)->group(function () {
         Route::get('users/carts', 'index')->name('carts.index');
         Route::post('users/carts', 'store')->name('carts.store');
         Route::delete('users/carts', 'destroy')->name('carts.destroy');
+    });
+
+    // 決済機能
+    Route::controller(CheckoutController::class)->group(function () {
+        Route::get('checkout', 'index')->name('checkout.index');
+        Route::post('checkout', 'store')->name('checkout.store');
+        Route::get('checkout/success', 'success')->name('checkout.success');
     });
 
 });

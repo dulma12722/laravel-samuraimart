@@ -49,6 +49,7 @@
             Sort By
             @sortablelink('id', 'ID')
             @sortablelink('price', 'Price')
+            @sortablelink('created_at', 'Created At')
         </div>
        <div class="container mt-4">
            <div class="row w-100">
@@ -65,6 +66,7 @@
                        <div class="col-12">
                            <p class="samuraimart-product-label mt-2">
                                {{$product->name}}<br>
+                               ★★★★★ 3.5<br>                                
                                <label>￥{{$product->price}}</label>
                            </p>
                        </div>
