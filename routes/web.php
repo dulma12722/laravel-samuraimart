@@ -8,6 +8,7 @@ use App\Http\Controllers\UserController; // 2025-10-26-ユーザー情報を編�
 use App\Http\Controllers\CartController; // 2025-10-28-ショッピングカート機能を追加しようNo2
 use App\Http\Controllers\WebController; // 2025-10-28-トップページを修正しよう
 use App\Http\Controllers\CheckoutController; // 2025-11-06-決済機能を追加しよう
+use App\Http\Controllers\FaqController; // 2025-11-08-生成AIを利用してよくある質問（FAQ）ページを追加しよう
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -60,3 +61,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
 });
+
+// よくある質問（FAQ）
+Route::get('faqs',  [FaqController::class, 'index'])->name('faqs.index');
