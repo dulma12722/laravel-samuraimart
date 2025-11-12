@@ -28,8 +28,10 @@
                         </h1>
 
                         {{-- ★5つ評価 --}}
-                        <p class="" data-rate="{{ round( $product->reviews->avg('score') * 2 ) / 2 }}">
+                        <p>
+                            <div class="samuraimart-star-rating" data-rate="4">test</div>
                             {{ round( $product->reviews->avg('score') * 2 ) / 2 }}
+                            
                         </p>
                         {{-- ★5つ評価 --}}
                         

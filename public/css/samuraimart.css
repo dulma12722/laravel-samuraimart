@@ -388,21 +388,25 @@ a img:hover {
   background-color: #f8f9fa;
 }
 
+
+
 /* ★5つで平均評価 */
-.samuraimart-star-rating {
+div.samuraimart-star-rating {
   position: relative;
   z-index: 0;
-  display: inline-block;
-  color: #cccccc;
+  display: block !important;
+  color: red;
+  background-color: blue;
   white-space: nowrap;
+  height: 50px !important;
 }
 
-.samuraimart-star-rating::before,
-.samuraimart-star-rating::after {
+div.samuraimart-star-rating::before,
+div.samuraimart-star-rating::after {
   content: "★★★★★";
 }
 
-.samuraimart-star-rating::after {
+/*div.samuraimart-star-rating::after {
   position: absolute;
   top: 0;
   left: 0;
@@ -410,7 +414,7 @@ a img:hover {
   overflow: hidden;
   color: #0fbe9f;
   white-space: nowrap;
-}
+}*/
 
 /* 0.5刻みの場合 */
 .samuraimart-star-rating[data-rate="5"]::after {
