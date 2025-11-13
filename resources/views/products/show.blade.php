@@ -28,11 +28,8 @@
                         </h1>
 
                         {{-- ★5つ評価 --}}
-                        <p>
-                            <div class="samuraimart-star-rating" data-rate="4">test</div>
-                            {{ round( $product->reviews->avg('score') * 2 ) / 2 }}
-                            
-                        </p>
+                        <span class="samuraimart-star-rating" data-rate="{{ round($product->reviews->avg('score') * 2) / 2 }}"></span>
+                        {{ round($product->reviews->avg('score') * 2) / 2 }}
                         {{-- ★5つ評価 --}}
                         
                         <p>
@@ -106,7 +103,8 @@
                 <div class="col-md-4 mb-4">
                     <div class="mb-4">
                         {{-- ★5つ評価 --}}
-                        <span class="" data-rate="{{ round( $product->reviews->avg('score') * 2 ) / 2 }}">{{ round( $product->reviews->avg('score') * 2 ) / 2 }}</span>
+                        <span class="samuraimart-star-rating" data-rate="{{ round($product->reviews->avg('score') * 2) / 2 }}"></span>
+                        {{ round($product->reviews->avg('score') * 2) / 2 }}
                         {{-- ★5つ評価 --}}
                         <p>{{ number_format($reviews->total()) }}件のレビュー</p>
                     </div>

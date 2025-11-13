@@ -69,7 +69,8 @@
                                     <a href="{{ route('products.show', $product) }}" class="link-dark">{{$product->name}}</a>                                  
                                     <br>
                                     {{-- ★5つ評価 --}}
-                                    <span class="" data-rate="{{ round( $product->reviews->avg('score') * 2 ) / 2 }}">{{ round( $product->reviews->avg('score') * 2 ) / 2 }}</span>
+                                    <span class="samuraimart-star-rating" data-rate="{{ round($product->reviews->avg('score') * 2) / 2 }}"></span>
+                                    {{ round($product->reviews->avg('score') * 2) / 2 }}
                                     <br>
                                     {{-- ★5つ評価 --}}
                                     <label>￥{{ number_format($product->price) }}</label>

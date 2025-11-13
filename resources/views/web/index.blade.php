@@ -36,7 +36,8 @@
                                         <a href="{{ route('products.show', $recommend_product) }}" class="link-dark">{{ $recommend_product->name }}</a>
                                         <br>
                                         {{-- ★5つ評価 --}}
-                                        1 他のページと同じコードを入力してもうまくいかない
+                                        <span class="samuraimart-star-rating" data-rate="{{ round($recommend_product->reviews->avg('score') * 2) / 2 }}"></span>
+                                        {{ round($recommend_product->reviews->avg('score') * 2) / 2 }}
                                         <br>
                                         {{-- ★5つ評価 --}}
                                         <label>￥{{ number_format($recommend_product->price) }}</label>
